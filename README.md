@@ -24,6 +24,15 @@ Insert screenshots in the sections below as needed.
 
 ![screen](./screens/screen-6.png)
 
+## Installation And Updates
+
+1. Download `wp-notes.zip` from the latest [release](https://github.com/Andrusi4ka/WP-Notes/releases).
+2. In WordPress go to Plugins > Add New > Upload Plugin, upload the zip and activate it.
+
+Newer versions then appear under Plugins like any other update. Images uploaded into notes stay in `storage/uploads/` across updates.
+
+To publish a version: raise `Version` in `wp-notes.php` (and `WP_NOTES_VERSION`), `Stable tag` and the changelog in `readme.txt`, commit, then push a tag `vX.Y.Z`. The release workflow builds `wp-notes.zip` and attaches it to the release.
+
 ## Main Capabilities
 
 - Create a note for the current admin page.
@@ -117,7 +126,7 @@ Uploaded note images are stored inside the plugin directory:
 
 Example path:
 
-- `wp-content/plugins/WP-Notes/storage/uploads/filename.png`
+- `wp-content/plugins/wp-notes/storage/uploads/filename.png`
 
 The plugin also creates protective `index.php` files in:
 

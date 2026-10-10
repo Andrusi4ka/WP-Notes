@@ -1,0 +1,12 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Build output
+*.zip
+
+# Images uploaded into notes on this site (the folder and its index.php stay)
+storage/uploads/*
+!storage/uploads/index.php

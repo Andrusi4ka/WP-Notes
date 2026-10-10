@@ -1,0 +1,58 @@
+=== WP Notes ===
+Contributors: andrusi4ka
+Tags: notes, admin, dashboard, documentation, team
+Requires at least: 6.0
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 5.2.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Internal notes inside the WordPress admin: a note per admin screen or one global note, with a rich text editor, images and per-note edit rights.
+
+== Description ==
+
+WP Notes adds a "WP Notes" menu and admin bar entries for writing notes that stay inside the admin area: instructions for editors, process reminders, technical comments.
+
+* A note for the current admin screen, or a global note shown on every admin screen.
+* Notes show as collapsible cards at the top of the screen; the collapsed height can be set per note.
+* Rich text editor: headings, lists, quotes, code blocks with highlighting and a copy button, links, colours, images (upload or paste, resizable).
+* Ten colour themes per note.
+* Edit rights per note: only the author, or anyone with access (administrators can always edit).
+* "All Notes" page, export of all notes to one HTML file, download of a note as Markdown.
+* Interface in English or Norwegian, following the site / user language.
+
+Uses users with the `edit_pages` capability (editors and administrators).
+
+Bundles [Quill](https://quilljs.com/) 1.3.7 (BSD-3-Clause), [highlight.js](https://highlightjs.org/) 11.11.1 (BSD-3-Clause), quill-image-resize-module 3.0.0 (MIT) and [Plugin Update Checker](https://github.com/YahnisElsts/plugin-update-checker) 5 (MIT).
+
+== Installation ==
+
+1. Download `wp-notes.zip` from the latest release on https://github.com/Andrusi4ka/WP-Notes/releases.
+2. In WordPress go to Plugins > Add New > Upload Plugin and upload the zip, then activate it.
+3. Use "WP Notes" in the admin bar to add a note to the current screen or a global note.
+
+Later versions are offered under Plugins like any other update.
+
+== Frequently Asked Questions ==
+
+= Where is the data kept? =
+
+Notes are in the `{prefix}wp_notes` database table. Images uploaded into notes are in the plugin's own `storage/uploads` folder; they are kept when the plugin is updated. Deleting the plugin removes both.
+
+= Where do updates come from? =
+
+From this plugin's GitHub releases. The plugin header's "Update URI" stops WordPress from offering a wordpress.org plugin of the same folder name.
+
+== Changelog ==
+
+= 5.2.0 =
+* Updates from GitHub releases, shown under Plugins like any other update.
+* Uploaded images are kept when the plugin is updated (or a newer zip is uploaded over it).
+* Note images are relinked when the plugin has moved to another folder.
+* The database table is checked once after install or update instead of on every request.
+* Image uploads accept JPEG, PNG, GIF and WebP only.
+* Code cleanup.
+
+= 5.1.0 =
+* Last version before GitHub releases.

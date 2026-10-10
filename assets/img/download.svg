@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_Шар_1" data-name="Шар_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1000 1000">
+  <!-- Generator: Adobe Illustrator 30.7.0, SVG Export Plug-In . SVG Version: 2.1.4 Build 114)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: none;
+        stroke: #4d4d4d;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 77px;
+      }
+    </style>
+  </defs>
+  <polyline class="st0" points="948.59 814.27 948.59 960 51.41 960 51.41 814.27"/>
+  <polyline class="st0" points="497.37 40 497.37 730 715.87 511.5 497.37 730 278.87 511.5"/>
+</svg>
