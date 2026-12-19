@@ -1,28 +1,29 @@
+<img src="docs/icon.svg" width="96" alt="" align="right">
+
 # WP Notes
 
 WP Notes is a WordPress admin plugin for creating internal notes directly inside the WordPress dashboard.
 
 It is designed for teams that need context-aware notes on admin pages, editorial reminders, process instructions, or technical comments that stay inside the admin interface.
 
-## Screenshot Placeholders
-
-Insert screenshots in the sections below as needed.
+## Screenshots
 
 ### Info Page
 
-![screen](./screens/screen-5.png)
+![The Info page: what the plugin can do](./screens/screen-5.png)
 
 ### Note Display In Admin
-![screen](./screens/screen-3.png)
-![screen](./screens/screen-4.png)
+![A note on an admin page, collapsed](./screens/screen-3.png)
+
+![The same note, open](./screens/screen-4.png)
 
 ### Note Editor Modal
 
-![screen](./screens/screen-1.png)
+![The note editor, with who can edit the note](./screens/screen-1.png)
 
 ### All Notes Page
 
-![screen](./screens/screen-6.png)
+![All notes in one place](./screens/screen-6.png)
 
 ## Installation And Updates
 
@@ -31,7 +32,13 @@ Insert screenshots in the sections below as needed.
 
 Newer versions then appear under Plugins like any other update. Images uploaded into notes stay in `storage/uploads/` across updates.
 
-To publish a version: raise `Version` in `wp-notes.php` (and `WP_NOTES_VERSION`), `Stable tag` and the changelog in `readme.txt`, commit, then push a tag `vX.Y.Z`. The release workflow builds `wp-notes.zip` and attaches it to the release.
+To publish a version: raise `Version` in `wp-notes.php` (and `WP_NOTES_VERSION`), `Stable tag` and the changelog in `readme.txt`, commit, then push a tag `vX.Y.Z`. The release workflow builds `wp-notes.zip` and `update.json` (`.github/update-json.php`) and attaches both to the release. The sites read `update.json` to see a new version, not GitHub's API, which allows only 60 requests an hour from one server.
+
+## Reports to Relevant
+
+Once a day, and when one of Relevant's plugins is installed, updated, activated, deactivated or deleted, the site tells Relevant AS its address, its WordPress and PHP versions, the plugin's version and the newer one WordPress offers, how many users of each role have access, and the role (never the name) of the user behind the change; also what the plugin says of itself: its description, author, requirements, latest changes and the pictures of its README. This is how Relevant knows where a fix is needed. Relevant can ask the site to report or to update the plugin. Nothing runs on the site's own pages.
+
+See [beacon/README.md](beacon/README.md).
 
 ## Main Capabilities
 

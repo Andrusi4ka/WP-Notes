@@ -28,3 +28,7 @@ if (is_dir($storage_path)) {
 
 	rmdir($storage_path);
 }
+
+// Tells the centre, and removes what the beacon stored (with the last of Relevant's plugins).
+require_once __DIR__ . '/beacon/load.php';
+Relevant_Beacon_Loader::uninstall('wp-notes');

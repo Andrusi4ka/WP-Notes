@@ -5,12 +5,14 @@
 *.svg text
 
 # Not part of the installable plugin (left out of wp-notes.zip by git archive).
+# README.md goes with it: the beacon reads its pictures there.
 /.github        export-ignore
 /.github/**     export-ignore
 /.gitattributes export-ignore
 /.gitignore     export-ignore
-/README.md      export-ignore
 /README.UA.md   export-ignore
 /README.NO.md   export-ignore
+/docs           export-ignore
+/docs/**        export-ignore
 /screens        export-ignore
 /screens/**     export-ignore

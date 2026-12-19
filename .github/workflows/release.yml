@@ -1,5 +1,5 @@
-# Publishes a release with wp-notes.zip for every "vX.Y.Z" tag; sites with
-# the plugin then see the update (wp-notes.php: wp_notes_updates()).
+# Publishes a release with wp-notes.zip and update.json for every "vX.Y.Z"
+# tag; sites with the plugin then see the update (wp-notes.php: wp_notes_updates()).
 name: Release
 
 on:
@@ -26,11 +26,24 @@ jobs:
             exit 1
           fi
 
+      - name: Check the PHP syntax
+        run: git ls-files -z '*.php' | xargs -0 -n1 php -l > /dev/null
+
       # git archive leaves out what .gitattributes marks export-ignore (dev files).
       - name: Build wp-notes.zip
         run: git archive --format=zip --prefix=wp-notes/ -o wp-notes.zip HEAD
 
+      # What the sites read to see the update (instead of GitHub's API, which
+      # allows few requests): no release without it.
+      - name: Build update.json
+        run: |
+          php .github/update-json.php > update.json
+          jq -e --arg version "${GITHUB_REF_NAME#v}" '.version == $version and (.sections.changelog | contains($version)) and (.download_url | endswith("/v" + $version + "/wp-notes.zip"))' update.json
+
       - uses: softprops/action-gh-release@v2
         with:
-          files: wp-notes.zip
+          files: |
+            wp-notes.zip
+            update.json
+          fail_on_unmatched_files: true
           generate_release_notes: true

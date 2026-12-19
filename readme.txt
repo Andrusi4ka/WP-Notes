@@ -4,7 +4,7 @@ Tags: notes, admin, dashboard, documentation, team
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 5.2.0
+Stable tag: 5.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,6 +23,8 @@ WP Notes adds a "WP Notes" menu and admin bar entries for writing notes that sta
 * Interface in English or Norwegian, following the site / user language.
 
 Uses users with the `edit_pages` capability (editors and administrators).
+
+Reports to Relevant: once a day, and when one of Relevant's plugins is installed, updated, switched on or off or deleted, the site tells Relevant AS its address, its WordPress and PHP versions, the plugin's version and the newer one WordPress offers, how many users of each role have access, and the role (never the name) of the user behind the change; also what the plugin says of itself: its description, author, requirements, latest changes and the pictures of its README. This is how Relevant knows where a fix is needed. Relevant can ask the site to report or to update the plugin. Nothing runs on the site's own pages.
 
 Bundles [Quill](https://quilljs.com/) 1.3.7 (BSD-3-Clause), [highlight.js](https://highlightjs.org/) 11.11.1 (BSD-3-Clause), quill-image-resize-module 3.0.0 (MIT) and [Plugin Update Checker](https://github.com/YahnisElsts/plugin-update-checker) 5 (MIT).
 
@@ -45,6 +47,11 @@ Notes are in the `{prefix}wp_notes` database table. Images uploaded into notes a
 From this plugin's GitHub releases. The plugin header's "Update URI" stops WordPress from offering a wordpress.org plugin of the same folder name.
 
 == Changelog ==
+
+= 5.3.0 =
+* Reports to Relevant: the site tells Relevant AS which version of WP Notes it has and when it is installed, updated, switched on or off or deleted, so Relevant knows where an update is needed, and can update it from afar. No names and no notes are sent; what is sent is listed in the plugin's description. Notes work as before.
+* Updates: the site reads one small file of the latest release instead of asking GitHub's API, which allows few requests from one server. No more "Could not determine if updates are available" (HTTP status code: 403) where many sites or plugins share a server. This update itself may still meet it once: try again an hour later.
+* The plugin's author is now Relevant AS (https://relevant.no/).
 
 = 5.2.0 =
 * Updates from GitHub releases, shown under Plugins like any other update.
